@@ -21,16 +21,16 @@
 
 
 
-<p><strong>Never Mind the Gap</strong> is a reading group at CASA exploring the theoretical and methodological foundations of urban data science. We meet monthly to discuss texts spanning data science, urban studies, economics, and philosophy. Readings are chosen by group members, with sessions open to anyone interested in thinking carefully about how we study cities and data.</p>
+<p><strong>Never Mind the Gap: Theory and Methods</strong> is CASA’s reading group exploring both the theoretical, and the methodological, foundations of urban data science. We meet monthly in term time to discuss texts spanning data science, urban studies, economics, and philosophy. Readings are chosen by group members, with sessions open to anyone interested in reading, thinking and discussing.</p>
 <section id="how-it-works" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
-<p>We meet once a month for an hour long discussion. Attendance is informal — no obligation — but if you’re coming, do the reading. Texts are capped at roughly an hour’s worth of reading: journal articles, book chapters, essays. They should be freely accessible and readable without specialist prior knowledge.</p>
-<p>Members take turns picking a text — anything goes, not just the obvious canon. The person who chose it opens with a short summary and a handful of discussion questions. These don’t have to be settled questions; the point is to get a conversation going, not to reach consensus. Disagreeing with the reading is fine. Preferable, even.</p>
+<p>We meet once a month for an hour long discussion. Attendance is informal, all we ask is that if you are coming please do the reading. Texts are capped at roughly an hour’s worth of reading: journal articles, book chapters, essays. They should be freely accessible and parsable by anyone with a basic understanding of the subject matter.</p>
+<p>Members take turns picking a text — anything goes, from prominent canon, to less known works. The individual who chooses the text opens the session with a short summary and a handful of discussion questions. These don’t have to be settled questions; the point is to get a conversation going, not to reach consensus. Disagreeing with the reading is fine. Preferable, even for the juiciest discussions.</p>
 <p>We keep a running record of everything we’ve read and the questions that came up, as a resource for anyone who wants to explore further.</p>
 <hr>
 </section>
-<section id="readings" class="level2">
-<h2 class="anchored" data-anchor-id="readings">Readings</h2>
+<section id="reading-list" class="level2">
+<h2 class="anchored" data-anchor-id="reading-list">Reading list</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -42,7 +42,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th>Author (Year)</th>
+<th>Author</th>
 <th>Reading</th>
 <th>Chapter</th>
 <th>Full APA Reference</th>
@@ -52,52 +52,68 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td>Klein &amp; D’Ignazio (2020)</td>
+<td>Klein &amp; D’Ignazio</td>
 <td><em>Data Feminism</em></td>
 <td>“Show Your Work”</td>
 <td>Klein, L. F., &amp; D’Ignazio, C. (2020). <em>Data feminism</em>. MIT Press.</td>
-<td>5 Dec 2025, 11am</td>
+<td>5 Dec 2025</td>
 <td>Bea</td>
 </tr>
 <tr class="even">
-<td>Lefebvre (1991)</td>
+<td>Lefebvre</td>
 <td><em>The Production of Space</em></td>
 <td></td>
-<td>Lefebvre, H. (1991). <em>The production of space</em> (D. Nicholson-Smith, Trans.). Blackwell. (Original work published 1974)</td>
-<td>6 Feb 2026, 11am</td>
+<td>Lefebvre, H. (1992). <em>The production of space</em>. Wiley.</td>
+<td>6 Feb 2026</td>
 <td>Adham</td>
 </tr>
 <tr class="odd">
-<td>Bunnell (2015)</td>
-<td><a href="here">“Antecedent Cities and Inter-referencing Effects”</a></td>
+<td>Bunnell</td>
+<td><em>Antecedent Cities and Inter-referencing Effects</em></td>
 <td>Full article</td>
 <td>Bunnell, T. (2015). Antecedent cities and inter-referencing effects: Learning from and extending beyond critiques of neoliberalisation. <em>Urban Studies</em>, <em>52</em>(11), 1983–1999.</td>
-<td>6 Mar 2026, 11am</td>
+<td>6 Mar 2026</td>
 <td>Dhimas</td>
 </tr>
 <tr class="even">
-<td>Bertaud (2018)</td>
+<td>Bertaud</td>
 <td><em>Order without Design</em></td>
 <td>“Economists and Urban Planners: Two Visions of Cities That Need to be Merged”</td>
 <td>Bertaud, A. (2018). <em>Order without design: How markets shape cities</em>. MIT Press.</td>
-<td>10 Apr 2026, 11am</td>
+<td>10 Apr 2026</td>
 <td>Matt</td>
 </tr>
 <tr class="odd">
 <td>Milanovic (<em>year</em>)</td>
 <td><em>The Great Global Transformation</em></td>
 <td>Chapter 3: “The Elites”</td>
-<td><em>[Please verify — full reference needed]</em></td>
-<td>1 May 2026, 11am</td>
+<td>Milanovic, B. (2025). <em>The great global transformation: National market liberalism in a multipolar world</em>. Allen Lane.</td>
+<td>1 May 2026</td>
 <td>Miao</td>
 </tr>
 <tr class="even">
-<td>Mumford (1937)</td>
-<td><a href="here">“What is a City?”</a></td>
+<td>Mumford</td>
+<td><em>What is a City?</em></td>
 <td>Full article</td>
 <td>Mumford, L. (1937). What is a city? <em>Architectural Record</em>, <em>82</em>, 92–96.</td>
-<td>5 Jun 2026, 11am</td>
+<td>5 Jun 2026</td>
 <td>Susannah</td>
+</tr>
+<tr class="odd">
+<td>Wilson</td>
+<td><em>Being Interdisciplinary</em></td>
+<td>Chapter 3, Doing interdisciplinary research: how to start</td>
+<td>Wilson, Alan. <em>Being Interdisciplinary: Adventures in urban science and beyond</em>. UCL Press, 2022.</td>
+<td>10 July 2026</td>
+<td>Adham</td>
+</tr>
+<tr class="even">
+<td>Wilson</td>
+<td><em>Leadership and Management</em></td>
+<td>Chapter 1, Core concepts</td>
+<td>Wilson, Alan. <em>Leadership and Management: Learning from experience</em>. Routledge, 2026.</td>
+<td>2 October 2026</td>
+<td>Alan</td>
 </tr>
 </tbody>
 </table>
@@ -119,18 +135,22 @@
 <section id="the-production-of-space" class="level3">
 <h3 class="anchored" data-anchor-id="the-production-of-space">The Production of Space</h3>
 <p><em>6 February 2026 · Chosen by Adham</em></p>
+<p><strong>Questions to think about</strong></p>
 </section>
 <section id="antecedent-cities-and-inter-referencing-effects" class="level3">
 <h3 class="anchored" data-anchor-id="antecedent-cities-and-inter-referencing-effects">Antecedent Cities and Inter-referencing Effects</h3>
 <p><em>6 March 2026 · Chosen by Dhimas</em></p>
+<p><strong>Questions to think about</strong></p>
 </section>
 <section id="order-without-design-economists-and-urban-planners" class="level3">
 <h3 class="anchored" data-anchor-id="order-without-design-economists-and-urban-planners">Order without Design — “Economists and Urban Planners”</h3>
 <p><em>10 April 2026 · Chosen by Matt</em></p>
+<p><strong>Questions to think about</strong></p>
 </section>
 <section id="the-great-global-transformation-the-elites" class="level3">
 <h3 class="anchored" data-anchor-id="the-great-global-transformation-the-elites">The Great Global Transformation — “The Elites”</h3>
 <p><em>1 May 2026 · Chosen by Miao</em></p>
+<p><strong>Questions to think about</strong></p>
 </section>
 <section id="what-is-a-city" class="level3">
 <h3 class="anchored" data-anchor-id="what-is-a-city">What is a City?</h3>
@@ -141,6 +161,21 @@
 <li>Do you agree that a city is principally a society? How does this sit alongside Lefebvre’s spatial triad — is the social dimension primary, or is it inseparable from the physical and conceived space?</li>
 <li>Mumford draws his idea of the city-as-society from historical examples like medieval towns. Does that model still hold? London can feel fragmented and anonymous — is it really one collective society?</li>
 <li>Mumford argues city size should be determined by the social relationships it can serve. Is that a useful design principle today, or has technology (remote work, social media, cheap travel) changed what “serving social relationships” actually requires of a city?</li>
+</ol>
+</section>
+<section id="being-interdisciplinary-doing-interdisciplinary-research-how-to-start" class="level3">
+<h3 class="anchored" data-anchor-id="being-interdisciplinary-doing-interdisciplinary-research-how-to-start">Being Interdisciplinary — “Doing interdisciplinary research: how to start”</h3>
+<p><em>10 July 2026 · Chosen by Adham</em></p>
+<p><strong>Questions to think about</strong></p>
+</section>
+<section id="leadership-and-management-chapter-1-core-concepts" class="level3">
+<h3 class="anchored" data-anchor-id="leadership-and-management-chapter-1-core-concepts">Leadership and Management — “Chapter 1, Core concepts”</h3>
+<p><em>2 October 2026 · Chosen by Alan</em></p>
+<p>New book from Alan imparting his thoughts on leadership and management which he developed over years in higher education and the state sector. Discusses the idea of a super concet, which he defines as one that comes from one disciplien, but turns out to have far further reaching applications. Talks about key things you need to be on top of, in order to be a successful manager of a project.</p>
+<p><strong>Questions to think about</strong></p>
+<ol type="1">
+<li>What are the key super-concepts in your own research?</li>
+<li>I often think about super concepts flowing from STEM into the social sciences, can superconcepts flow between any discipline?</li>
 </ol>
 
 
@@ -160,7 +195,7 @@
   <link>https://bea-taylor.github.io/</link>
   <description>Course materials for CASA007.</description>
   <guid>https://bea-taylor.github.io/</guid>
-  <pubDate>Mon, 14 Sep 2026 09:10:29 GMT</pubDate>
+  <pubDate>Tue, 01 Dec 2026 14:10:13 GMT</pubDate>
   <media:content url="https://bea-taylor.github.io/images/quant_methods_ss.png" medium="image" type="image/png" height="92" width="144"/>
 </item>
 </channel>
