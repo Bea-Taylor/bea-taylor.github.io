@@ -10,7 +10,7 @@
 <atom:link href="https://bea-taylor.github.io/latest_content.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.9.37</generator>
-<lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Rent controls or construction?</title>
   <dc:creator>Bea Taylor</dc:creator>
@@ -23,18 +23,20 @@
 
 <p>If I asked you, ‘how should we address the housing crisis?’, what would be your answer?</p>
 <p>Depending on your personal politics you might have very different thoughts on this. Perhaps you think we don’t have enough housing stock, or perhaps you think we’re not using the housing stock we have optimally enough.</p>
-<p>If you’d asked me this a few months ago I’d have answered with resolution — the best thing we can do is construct more social housing, relieving pressure in the private market, and providing high-quality new housing for those most in need.</p>
-<p>But lately I’ve been questioning whether this is the best conceptualisation. I’ve been reading ‘Feeling at Home’ by Alva Gotby<sup>1</sup>, about the social function of housing. In it, the author puts forward that building our way out of the housing crisis ignores other issues, including the emissions embedded in construction. Whilst it wasn’t my first time encountering this angle, something about Gotby’s argument I found compelling in a way that made me stop and think. What it got me thinking about is whether there was a way of constructing a back-of-the-napkin model which could shed some light on the best approach.</p>
-<p>So this is where the maths comes in. I’m going to model the housing crisis as a resource allocation problem. Essentially, assuming we would like everyone who wants to be housed, housed, what policy lever<sup>2</sup> can I pull to minimise the time they have to wait for housing? This is closely related to temporary housing, which I <a href="../../../../posts/active/2025/small_council_housing/small_council_housing.html">previously wrote about</a>, which is the limbo households are left in whilst waiting for council or association housing.</p>
-<p>I’m going to introduce you to some simple queueing theory, and we’re going to use it to explore the effect of different strategies. Spoiler alert: the results surprised me.</p>
+<p>If you’d asked me this a few months ago, I’d have answered with confidence — the best thing we can do is construct more social housing, relieving pressure in the private market, and providing high-quality new housing for those most in need.</p>
+<p>But lately I’ve been questioning whether this is the best conceptualisation. I’ve been reading ‘Feeling at Home’ by Alva Gotby<sup>1</sup>, about the social function of housing. Gotby writes that the idea of “building our way out” of the housing crisis ignores other issues, including the emissions embedded in construction. Whilst it wasn’t my first time encountering this angle, I found Gotby’s argument compelling in a way that made me stop and think. What it got me thinking about is whether there is a way of constructing a back-of-the-napkin model which could shed some light on the best approach.</p>
+<p>This is where the maths comes in. I’m going to model the housing crisis as a resource allocation problem. In brief, assuming we would like everyone who is awaiting social housing to be housed, what policy lever<sup>2</sup> can we pull to minimise the time they have to wait for housing?<sup>3</sup> I’ve chosen a subset of policies to consider, which are: 1) build more private housing, 2) end ‘Right to Buy’, 3) build more social housing, 4) introduce rent controls, and er, 5) a full anarchist revolution.</p>
+<p>The results I found surprised me. Well, the first one didn’t — within the model’s construction, the best course of action was a revolutionary redistribution of housing. Power to the people! But looking at the policies more likely to feature in a party manifesto, the findings were still interesting. First, ending the policy of Right to Buy had a negligible effect on waiting times. Secondly, whilst building new council housing was effective in the short term, rent controls had a greater payoff in the longer term, resulting in a 41% reduction in time spent queueing.</p>
+<p>Of course, the model itself is relatively simple, and drawing concrete policy recommendations from it is potentially reductive. For me, however, its value lies less in providing definitive answers and more in offering a different way to think about the system. Building it forced me to consider the different components of the housing crisis, how they interact, and which variables different policies actually target. It also challenged some of my own assumptions about the crisis, and consequently, which parts of the system I consider most important to address.</p>
+<p>From here, things get a little more maths-y before we get to the full results and interpretation. So, read on if you’re ready for a little introduction to queueing theory!</p>
 <section id="what-is-queueing-theory" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-queueing-theory">What is queueing theory?</h2>
 <p>Queuing theory is an area of maths interested in … queues.</p>
 <div style="background-color: #F7DF9A; border-left: 4px solid #E88C60; padding: 1em; border-radius: 8px; margin: 1em 0;">
-<p><em>a queue, or a waiting line, involves arriving items that wait to be served at the facility which provides the service they ask</em><sup>3</sup></p>
+<p><em>a queue, or a waiting line, involves arriving items that wait to be served at the facility which provides the service they ask</em><sup>4</sup></p>
 </div>
 <p>A queue could refer to people waiting to board a plane, or the allocation of beds to patients on a hospital ward. Mathematical models of queues allow us to address problems around resource allocation. For example, how long do we expect the queue to be, what is the frequency at which items exit the queue, or how many servers are needed?</p>
-<p>In this model, the items in the queue are households awaiting social housing, and the service is the house itself. From the literature there are different approaches to how we might construct a queue, with the most common approach being to assume it is a stochastic system, and to model it as a Poisson process. Instead, here I am going to follow the lead of this paper<sup>4</sup>, and model it as a steady-state flow equation.</p>
+<p>In this model, the items in the queue are households awaiting social housing, and the service is the house itself. From the literature there are different approaches to how we might construct a queue, with the most common approach being to assume it is a stochastic system, and to model it as a Poisson process. Instead, here I am going to follow the lead of Kaplan (1988)<sup>5</sup>, and model it as a steady-state flow equation.</p>
 </section>
 <section id="how-are-we-constructing-this-queue" class="level2">
 <h2 class="anchored" data-anchor-id="how-are-we-constructing-this-queue">How are we constructing this queue?</h2>
@@ -46,7 +48,8 @@
 <li>there is only one service being offered, which is housing</li>
 <li>everyone in the queue accepts the first house they are offered</li>
 </ol>
-<p>Note the combination of 4. and 5. — we are assuming that the only requirement for those in the queue is a house, and that hence any offer of a house meets said requirement. In reality the situation is more complicated, as households need to be matched with a suitable house, reflecting needs regarding the number of bedrooms, location, accessibility, etc. This is something which could be added to the model, but we’re starting simple, hence the assumption that all housing is comparable.</p>
+<p>Point 2 is quite a crucial simplification. In reality, social housing is not assigned on a first-come, first-served basis, but rather follows quite a complex <a href="https://england.shelter.org.uk/housing_advice/council_housing_association/how_to_apply_for_council_housing/priority_housing_register">triaging of priorities</a>.</p>
+<p>Also, note the combination of 4. and 5. — we are assuming that the only requirement for those in the queue is a house, and that hence any offer of a house meets said requirement. In reality the situation is more complicated, as households need to be matched with a suitable house, reflecting needs regarding the number of bedrooms, location, accessibility, etc. This is something which could be added to the model, but we’re starting simple, hence the assumption that all housing is comparable.</p>
 <p>The model has the following parameters:</p>
 <ul>
 <li><img src="https://latex.codecogs.com/png.latex?%5Clambda"> - the average number applying for housing each year</li>
@@ -90,56 +93,66 @@ Assuming the queue is in a steady state at which time $n=L_q=\frac{\lambda - \mu
 $$W = T_n + \frac{1}{\mu} = \frac{1}{\delta}ln(\frac{\lambda}{\mu}) + \frac{1}{\mu}$$
 
 Now we have an equation for $W$ we can use the available data to approximate values for our model variables, and hence look at how to best effect $W$.   -->
-<p>So far I have followed the equations as outlined by Kaplan<sup>4</sup>. But now we’re going to add in a couple of extra variables as I want the model to capture fluctuations in the social housing stock available. Crucially I want to capture two mechanisms that affect social housing stock in the UK: 1) the construction of completely new social housing, and 2) the loss of housing through ‘right to buy’. We are going to do this through changing <img src="https://latex.codecogs.com/png.latex?%5Cmu"> from being a constant to a function of <img src="https://latex.codecogs.com/png.latex?t">. We introduce the following new variables:</p>
+<p>So far I have followed the equations as outlined by Kaplan<sup>4</sup>. But now we’re going to add in a couple of extra variables as I want the model to capture fluctuations in the social housing stock available. Crucially I want to capture two mechanisms that affect social housing stock in the UK: 1) the construction of completely new social housing, and 2) the loss of housing through Right to Buy. We are going to do this through changing <img src="https://latex.codecogs.com/png.latex?%5Cmu"> from being a constant to a function of <img src="https://latex.codecogs.com/png.latex?t">. We introduce the following new variables:</p>
 <ul>
 <li><img src="https://latex.codecogs.com/png.latex?%5Ctau"> - the rate at which household units become vacant and are re-let</li>
 <li><img src="https://latex.codecogs.com/png.latex?S(t)"> - the number of social housing units at time <img src="https://latex.codecogs.com/png.latex?t"></li>
 <li><img src="https://latex.codecogs.com/png.latex?b"> - the number of new social housing units added per year</li>
-<li><img src="https://latex.codecogs.com/png.latex?%5Crho"> - the rate at which units are sold, i.e.&nbsp;stock lost to the private market through right to buy</li>
+<li><img src="https://latex.codecogs.com/png.latex?%5Crho"> - the rate at which units are sold, i.e.&nbsp;stock lost to the private market through Right to Buy</li>
 </ul>
 <p>We model the number of social houses that become available as the existing homes which are re-let, plus the newly built homes, which we assume are all allocated to households in the queue:</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cmu(t)%20=%20%5Ctau%20S(t)%20+%20b"></p>
+<p><span id="eq-mu"><img src="https://latex.codecogs.com/png.latex?%5Cmu(t)%20=%20%5Ctau%20S(t)%20+%20b%20%5Ctag%7B1%7D"></span></p>
 <p>with:</p>
-<p><span id="eq-ds-dt"><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7BdS(t)%7D%7Bdt%7D%20=%20b%20-%20%5Crho%20S.%20%5Ctag%7B1%7D"></span></p>
-<p>We can integrate Equation&nbsp;1, and evaluate at <img src="https://latex.codecogs.com/png.latex?t=0">, to give,</p>
+<p><span id="eq-ds-dt"><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7BdS(t)%7D%7Bdt%7D%20=%20b%20-%20%5Crho%20S.%20%5Ctag%7B2%7D"></span></p>
+<p>We can integrate Equation&nbsp;2, and evaluate at <img src="https://latex.codecogs.com/png.latex?t=0">, to give,</p>
 <p><img src="https://latex.codecogs.com/png.latex?S(t)%20=%20%5Cfrac%7Bb%7D%7B%5Crho%7D%20(1-e%5E%7B-%5Crho%20t%7D)%20+%20S_0%20e%5E%7B-%5Crho%20t%7D."></p>
 <p>Now the objective I want to evaluate as a proxy for housing allocation is the length of time a household spends waiting to get housing. For a household joining the queue at time <img src="https://latex.codecogs.com/png.latex?t">, with <img src="https://latex.codecogs.com/png.latex?n"> households ahead of them in the queue, the wait time is:</p>
 <p><img src="https://latex.codecogs.com/png.latex?W=T_n%20+%20%5Cfrac%7B1%7D%7B%5Cmu(T_n)%7D%20=%20T_n%20+%20%5Cfrac%7B1%7D%7B%5Ctau%20S(T_n)%20+%20b%7D"></p>
 <p>where <img src="https://latex.codecogs.com/png.latex?T_n"> is the time needed to clear a list of length <img src="https://latex.codecogs.com/png.latex?n">, which is equivalent to the time at which the depletion equation is equal to <img src="https://latex.codecogs.com/png.latex?0">, where the depletion equation is given by:</p>
-<p><span id="eq-dn-dt"><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bdn%7D%7Bdt%7D%20=%20-%5Cmu%20-n%20%5Cdelta%20=%20-%5Ctau%20S(t)%20-%20b%20-%20n%20%5Cdelta.%20%5Ctag%7B2%7D"></span></p>
+<p><span id="eq-dn-dt"><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bdn%7D%7Bdt%7D%20=%20-%5Cmu%20-n%20%5Cdelta%20=%20-%5Ctau%20S(t)%20-%20b%20-%20n%20%5Cdelta.%20%5Ctag%7B3%7D"></span></p>
 <hr>
-<p>We can now solve these equations to get a form for <img src="https://latex.codecogs.com/png.latex?W">, starting by integrating Equation&nbsp;2.</p>
+<p>We can now solve these equations to get a form for <img src="https://latex.codecogs.com/png.latex?W">, starting by integrating Equation&nbsp;3.</p>
 <p>We measure time from when the household joins the queue, so that <img src="https://latex.codecogs.com/png.latex?n(0)%20=%20n"> is the number of households ahead of them and <img src="https://latex.codecogs.com/png.latex?S(0)%20=%20S_0">. Writing the stock solution as</p>
 <p><img src="https://latex.codecogs.com/png.latex?S(t)%20=%20%5Cfrac%7Bb%7D%7B%5Crho%7D%20+%20%5Cleft(S_0%20-%20%5Cfrac%7Bb%7D%7B%5Crho%7D%5Cright)e%5E%7B-%5Crho%20t%7D,"></p>
 <p>the rate at which homes become available is</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cmu(t)%20=%20%5Ctau%20S(t)%20+%20b%20=%20%5Cmu%5E*%20+%20%5Cbeta%20e%5E%7B-%5Crho%20t%7D,"></p>
-<p>where <img src="https://latex.codecogs.com/png.latex?%5Cmu%5E*%20=%20%5Ctau%20b/%5Crho%20+%20b"> is the long-run rate once the stock has reached its equilibrium <img src="https://latex.codecogs.com/png.latex?b/%5Crho">, and <img src="https://latex.codecogs.com/png.latex?%5Cbeta%20=%20%5Ctau%5Cleft(S_0%20-%20b/%5Crho%5Cright)"> is the additional turnover from the initial stock being above (or below) that equilibrium. Substituting into Equation&nbsp;2 and rearranging gives</p>
+<p>where <img src="https://latex.codecogs.com/png.latex?%5Cmu%5E*%20=%20%5Ctau%20b/%5Crho%20+%20b"> is the long-run rate once the stock has reached its equilibrium <img src="https://latex.codecogs.com/png.latex?b/%5Crho">, and <img src="https://latex.codecogs.com/png.latex?%5Cbeta%20=%20%5Ctau%5Cleft(S_0%20-%20b/%5Crho%5Cright)"> is the additional turnover from the initial stock being above (or below) that equilibrium. Substituting into Equation&nbsp;3 and rearranging gives</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bdn%7D%7Bdt%7D%20+%20%5Cdelta%20n%20=%20-%5Cmu%5E*%20-%20%5Cbeta%20e%5E%7B-%5Crho%20t%7D."></p>
-<p>Multiplying through by the integrating factor <img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Cdelta%20t%7D">, the left-hand side becomes the derivative of a product:</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bd%7D%7Bdt%7D%5Cleft(n%20e%5E%7B%5Cdelta%20t%7D%5Cright)%20=%20-%5Cmu%5E*%20e%5E%7B%5Cdelta%20t%7D%20-%20%5Cbeta%20e%5E%7B(%5Cdelta%20-%20%5Crho)t%7D."></p>
-<p>Integrating both sides (for <img src="https://latex.codecogs.com/png.latex?%5Cdelta%20%5Cneq%20%5Crho">):</p>
-<p><img src="https://latex.codecogs.com/png.latex?n%20e%5E%7B%5Cdelta%20t%7D%20=%20-%5Cfrac%7B%5Cmu%5E*%7D%7B%5Cdelta%7De%5E%7B%5Cdelta%20t%7D%20-%20%5Cfrac%7B%5Cbeta%7D%7B%5Cdelta%20-%20%5Crho%7De%5E%7B(%5Cdelta%20-%20%5Crho)t%7D%20+%20C."></p>
-<p>Evaluating at <img src="https://latex.codecogs.com/png.latex?t%20=%200">, where <img src="https://latex.codecogs.com/png.latex?n(0)%20=%20n">, gives</p>
-<p><img src="https://latex.codecogs.com/png.latex?C%20=%20n%20+%20%5Cfrac%7B%5Cmu%5E*%7D%7B%5Cdelta%7D%20+%20%5Cfrac%7B%5Cbeta%7D%7B%5Cdelta%20-%20%5Crho%7D,"></p>
-<p>and substituting back and dividing by <img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Cdelta%20t%7D">:</p>
-<p><span id="eq-n-t"><img src="https://latex.codecogs.com/png.latex?n(t)%20=%20n%20e%5E%7B-%5Cdelta%20t%7D%20-%20%5Cfrac%7B%5Cmu%5E*%7D%7B%5Cdelta%7D%5Cleft(1%20-%20e%5E%7B-%5Cdelta%20t%7D%5Cright)%20-%20%5Cfrac%7B%5Cbeta%7D%7B%5Cdelta%20-%20%5Crho%7D%5Cleft(e%5E%7B-%5Crho%20t%7D%20-%20e%5E%7B-%5Cdelta%20t%7D%5Cright).%20%5Ctag%7B3%7D"></span></p>
-<p>The clearance time <img src="https://latex.codecogs.com/png.latex?T_n"> is the time at which Equation&nbsp;3 reaches zero. Setting <img src="https://latex.codecogs.com/png.latex?n(T_n)%20=%200"> and multiplying through by <img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Cdelta%20T_n%7D">:</p>
-<p><span id="eq-tn"><img src="https://latex.codecogs.com/png.latex?n%20=%20%5Cfrac%7B%5Cmu%5E*%7D%7B%5Cdelta%7D%5Cleft(e%5E%7B%5Cdelta%20T_n%7D%20-%201%5Cright)%20+%20%5Cfrac%7B%5Cbeta%7D%7B%5Cdelta%20-%20%5Crho%7D%5Cleft(e%5E%7B(%5Cdelta%20-%20%5Crho)T_n%7D%20-%201%5Cright).%20%5Ctag%7B4%7D"></span></p>
-<p>Since Equation&nbsp;4 contains two different exponentials in <img src="https://latex.codecogs.com/png.latex?T_n">, it cannot in general be rearranged for <img src="https://latex.codecogs.com/png.latex?T_n"> explicitly. However, writing the right-hand side as <img src="https://latex.codecogs.com/png.latex?f(T)">, we have <img src="https://latex.codecogs.com/png.latex?f(0)%20=%200"> and</p>
+<!-- Multiplying through by the integrating factor $e^{\delta t}$, the left-hand side becomes the derivative of a product:
+
+$$\frac{d}{dt}\left(n e^{\delta t}\right) = -\mu^* e^{\delta t} - \beta e^{(\delta - \rho)t}.$$
+
+Integrating both sides (for $\delta \neq \rho$):
+
+$$n e^{\delta t} = -\frac{\mu^*}{\delta}e^{\delta t} - \frac{\beta}{\delta - \rho}e^{(\delta - \rho)t} + C.$$
+
+Evaluating at $t = 0$, where $n(0) = n$, gives
+
+$$C = n + \frac{\mu^*}{\delta} + \frac{\beta}{\delta - \rho},$$
+
+and substituting back and dividing by $e^{\delta t}$: -->
+<p>We can integrate this, and evaluate it at <img src="https://latex.codecogs.com/png.latex?t%20=%200">, where <img src="https://latex.codecogs.com/png.latex?n(0)%20=%20n">, to get:</p>
+<p><span id="eq-n-t"><img src="https://latex.codecogs.com/png.latex?n(t)%20=%20n%20e%5E%7B-%5Cdelta%20t%7D%20-%20%5Cfrac%7B%5Cmu%5E*%7D%7B%5Cdelta%7D%5Cleft(1%20-%20e%5E%7B-%5Cdelta%20t%7D%5Cright)%20-%20%5Cfrac%7B%5Cbeta%7D%7B%5Cdelta%20-%20%5Crho%7D%5Cleft(e%5E%7B-%5Crho%20t%7D%20-%20e%5E%7B-%5Cdelta%20t%7D%5Cright).%20%5Ctag%7B4%7D"></span></p>
+<p>The clearance time <img src="https://latex.codecogs.com/png.latex?T_n"> is the time at which Equation&nbsp;4 reaches zero. Setting <img src="https://latex.codecogs.com/png.latex?n(T_n)%20=%200"> and multiplying through by <img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Cdelta%20T_n%7D">:</p>
+<p><span id="eq-tn"><img src="https://latex.codecogs.com/png.latex?n%20=%20%5Cfrac%7B%5Cmu%5E*%7D%7B%5Cdelta%7D%5Cleft(e%5E%7B%5Cdelta%20T_n%7D%20-%201%5Cright)%20+%20%5Cfrac%7B%5Cbeta%7D%7B%5Cdelta%20-%20%5Crho%7D%5Cleft(e%5E%7B(%5Cdelta%20-%20%5Crho)T_n%7D%20-%201%5Cright).%20%5Ctag%7B5%7D"></span></p>
+<p>Since Equation&nbsp;5 contains two different exponentials in <img src="https://latex.codecogs.com/png.latex?T_n">, it cannot in general be rearranged for <img src="https://latex.codecogs.com/png.latex?T_n"> explicitly. However, writing the right-hand side as <img src="https://latex.codecogs.com/png.latex?f(T)">, we have <img src="https://latex.codecogs.com/png.latex?f(0)%20=%200"> and</p>
 <p><img src="https://latex.codecogs.com/png.latex?f'(T)%20=%20e%5E%7B%5Cdelta%20T%7D%5Cleft(%5Cmu%5E*%20+%20%5Cbeta%20e%5E%7B-%5Crho%20T%7D%5Cright)%20=%20e%5E%7B%5Cdelta%20T%7D%5Cmu(T)%20%3E%200,"></p>
-<p>so <img src="https://latex.codecogs.com/png.latex?f"> is strictly increasing while the stock is positive, and Equation&nbsp;4 has a unique solution, which we find numerically. Two special cases have closed forms:</p>
-<ul>
-<li>If the stock starts at equilibrium (<img src="https://latex.codecogs.com/png.latex?%5Cbeta%20=%200">, i.e.&nbsp;<img src="https://latex.codecogs.com/png.latex?S_0%20=%20b/%5Crho">), the rate is constant at <img src="https://latex.codecogs.com/png.latex?%5Cmu%5E*"> and <img src="https://latex.codecogs.com/png.latex?T_n%20=%20%5Cfrac%7B1%7D%7B%5Cdelta%7D%5Cln%5Cleft(1%20+%20%5Cfrac%7Bn%5Cdelta%7D%7B%5Cmu%5E*%7D%5Cright)."></li>
-<li>If there is no new building (<img src="https://latex.codecogs.com/png.latex?b%20=%200">, so <img src="https://latex.codecogs.com/png.latex?%5Cmu%5E*%20=%200"> and <img src="https://latex.codecogs.com/png.latex?%5Cbeta%20=%20%5Ctau%20S_0">), <img src="https://latex.codecogs.com/png.latex?T_n%20=%20%5Cfrac%7B1%7D%7B%5Cdelta%20-%20%5Crho%7D%5Cln%5Cleft(1%20+%20%5Cfrac%7Bn(%5Cdelta%20-%20%5Crho)%7D%7B%5Ctau%20S_0%7D%5Cright)."> When <img src="https://latex.codecogs.com/png.latex?%5Crho%20%3E%20%5Cdelta"> this only exists for <img src="https://latex.codecogs.com/png.latex?n%20%3C%20%5Ctau%20S_0/(%5Crho%20-%20%5Cdelta)">: households further back than this are never housed, because the stock is depleted before they reach the front.</li>
-</ul>
+<p>so <img src="https://latex.codecogs.com/png.latex?f"> is strictly increasing while the stock is positive, and Equation&nbsp;5 has a unique solution, which we find numerically.</p>
+<!-- Two special cases have closed forms:
+
+- If the stock starts at equilibrium ($\beta = 0$, i.e. $S_0 = b/\rho$), the rate is constant at $\mu^*$ and
+$$T_n = \frac{1}{\delta}\ln\left(1 + \frac{n\delta}{\mu^*}\right).$$
+- If there is no new building ($b = 0$, so $\mu^* = 0$ and $\beta = \tau S_0$),
+$$T_n = \frac{1}{\delta - \rho}\ln\left(1 + \frac{n(\delta - \rho)}{\tau S_0}\right).$$
+When $\rho > \delta$ this only exists for $n < \tau S_0/(\rho - \delta)$: households further back than this are never housed, because the stock is depleted before they reach the front. -->
 <p>Finally, once the household reaches the front of the queue at time <img src="https://latex.codecogs.com/png.latex?T_n">, they wait for the next unit to become available, which occurs at rate <img src="https://latex.codecogs.com/png.latex?%5Cmu(T_n)">. The expected waiting time is therefore</p>
-<p><span id="eq-wait"><img src="https://latex.codecogs.com/png.latex?W%20=%20T_n%20+%20%5Cfrac%7B1%7D%7B%5Ctau%20S(T_n)%20+%20b%7D%20=%20T_n%20+%20%5Cfrac%7B1%7D%7B%5Cmu%5E*%20+%20%5Cbeta%20e%5E%7B-%5Crho%20T_n%7D%7D,%20%5Ctag%7B5%7D"></span></p>
-<p>with <img src="https://latex.codecogs.com/png.latex?T_n"> given by the solution of Equation&nbsp;4.</p>
+<p><span id="eq-wait"><img src="https://latex.codecogs.com/png.latex?W%20=%20T_n%20+%20%5Cfrac%7B1%7D%7B%5Ctau%20S(T_n)%20+%20b%7D%20=%20T_n%20+%20%5Cfrac%7B1%7D%7B%5Cmu%5E*%20+%20%5Cbeta%20e%5E%7B-%5Crho%20T_n%7D%7D,%20%5Ctag%7B6%7D"></span></p>
+<p>with <img src="https://latex.codecogs.com/png.latex?T_n"> given by the solution of Equation&nbsp;5.</p>
 <p>Now that we have an equation for <img src="https://latex.codecogs.com/png.latex?W">, we can use the available data to approximate values for our model variables, and hence look at how to best affect <img src="https://latex.codecogs.com/png.latex?W">.</p>
 </section>
 <section id="what-policies-could-address-this" class="level2">
 <h2 class="anchored" data-anchor-id="what-policies-could-address-this">What policies could address this?</h2>
-<p>Hopefully I haven’t lost you with all that maths. If I have, well then the good news is we are going to take a break from the equations for a moment to consider potential policies. For each policy I’m going to outline which variable it would affect.</p>
+<p>If you’re feeling maths fatigue after all those equations, then the good news is that we are going to take a break from them for a moment to consider potential policies. For each policy, I will outline which variable it would affect.</p>
 <!-- ### Stricter down-sizing requirements
 
 This is something that has recently been raised by [London councils as a way to improve the distribution of housing](https://www.bbc.co.uk/news/articles/cmly0vk9v9p9o). Current policy is that moving would be encouraged but not enforced, so if you had a three bed council house, and your two children flew the nest, then the council would try to entice you to move into a one bedroom council property. 
@@ -151,9 +164,9 @@ Because I'm looking at a very simple model, where we assume all housing offered 
 <p><em>In the model this equates to households being more likely to leave the queue because they have found suitable private housing — which is an increase in <img src="https://latex.codecogs.com/png.latex?%5Cdelta">.</em></p>
 </section>
 <section id="end-right-to-buy" class="level3">
-<h3 class="anchored" data-anchor-id="end-right-to-buy">End right to buy</h3>
-<p>Thatcher famously introduced the ‘right to buy’ for all council house residents in 1980, and it has slowly decimated the stock of state-owned housing ever since. The policy was ended in Scotland in 2016 and Wales in 2019; however, it still stands in England. While there has long been discussion of revoking the policy by Labour, this has never been followed through, presumably due to fears that such a decision would be too unpopular with their historic voter base. This policy is strongly supported by multiple policy think tanks including <a href="https://www.common-wealth.org/publications/restoring-council-housing-after-right-to-buy">Common Wealth</a>.</p>
-<p><em>Ending right to buy would be equivalent to setting <img src="https://latex.codecogs.com/png.latex?%5Crho=0"> in the model.</em></p>
+<h3 class="anchored" data-anchor-id="end-right-to-buy">End Right to Buy</h3>
+<p>Thatcher famously introduced the Right to Buy for all council house residents in 1980, and it has slowly decimated the stock of state-owned housing ever since. The policy was ended in Scotland in 2016 and Wales in 2019; however, it still stands in England. While there has long been discussion of revoking the policy by Labour, this has never been followed through, presumably due to fears that revoking it would fail to signal the “correct” values. Ending Right to Buy is strongly supported by multiple policy think tanks including <a href="https://www.common-wealth.org/publications/restoring-council-housing-after-right-to-buy">Common Wealth</a>.</p>
+<p><em>Ending Right to Buy would be equivalent to setting <img src="https://latex.codecogs.com/png.latex?%5Crho=0"> in the model.</em></p>
 </section>
 <section id="build-more-social-housing" class="level3">
 <h3 class="anchored" data-anchor-id="build-more-social-housing">Build more social housing</h3>
@@ -164,6 +177,7 @@ Because I'm looking at a very simple model, where we assume all housing offered 
 <section id="introduce-rent-controls" class="level3">
 <h3 class="anchored" data-anchor-id="introduce-rent-controls">Introduce rent controls</h3>
 <p>This is a policy promoted by multiple progressive organisations including the <a href="https://londonrentersunion.org/demands/">London Renters Union</a>. The idea is that alongside regulation to improve the quality of rental housing, stricter, government-enforced rent controls would create less pressure in the private rental market, and give households more power to choose suitable accommodation.</p>
+<p>For the sake of this experiment, I am assuming this has a linear effect on access to private market housing. Hence, households find locating affordable private rentals easier, and also that said private rentals are easier to stay in. However, it has been pointed out to me that rent controls don’t necessarily have this desired effect. Rather, in the short term they lead to landlords selling properties, and in the long term protect the rights of incumbent tenants. In my opinion, these are still good outcomes in the context of the housing crisis, although far harder to capture in this model. So I’m going to cheekily ignore this, at least for this blog post.</p>
 <p><em>In the model this equates to an increase in <img src="https://latex.codecogs.com/png.latex?%5Cdelta">, and also in the long term a decrease in the number applying for housing, <img src="https://latex.codecogs.com/png.latex?%5Clambda">.</em></p>
 </section>
 <section id="total-redistribution-of-housing" class="level3">
@@ -242,7 +256,7 @@ Table&nbsp;1: Social housing figures for London.
 <td style="text-align: center;"><img src="https://latex.codecogs.com/png.latex?%5Clambda"></td>
 <td style="text-align: right;">157,000</td>
 <td style="text-align: left;"><a href="https://www.camden.gov.uk/apply-council-housing">Camden Council</a></td>
-<td style="text-align: left;">Inferred from Camden, which receives ~3,500 applications a year against a list of ~7,600 households. Applied to London: <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B3,500%7D%7B7,600%7D%20%5Ctimes%20341%7B,%7D421%20%5Capprox%20157%7B,%7D000">.</td>
+<td style="text-align: left;">I can’t find this figure for London, but I do have it for Camden, and have inferred from there. Camden receives ~3,500 applications a year against a list of ~7,600 households. Applied to London: <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B3,500%7D%7B7,600%7D%20%5Ctimes%20341%7B,%7D421%20%5Capprox%20157%7B,%7D000">.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Reneging rate (per household, per year)</td>
@@ -258,11 +272,11 @@ Table&nbsp;1: Social housing figures for London.
 </div>
 <p>A few points follow directly from this table which are worth remarking on. First, we have that: <img src="https://latex.codecogs.com/png.latex?%5Cmu(0)%20=%20%5Ctau%20S_0%20+%20b%20=%200.022%20%5Ctimes%20394%7B,%7D591%20+%207%7B,%7D124%20%5Capprox%2015%7B,%7D805,"></p>
 <p>so <img src="https://latex.codecogs.com/png.latex?%5Clambda%20%3E%20%5Cmu"> — there is more demand per year than there is housing available, which is what we assumed when we said our queue was saturated. In more positive news, <img src="https://latex.codecogs.com/png.latex?b%20%3E%20%5Crho%20S"> — we are currently building more social housing per year than we sell off per year, so the total stock is slowly increasing (at least in London).</p>
-<p>Now let’s plug these numbers into our equations, to estimate the current wait time. To find <img src="https://latex.codecogs.com/png.latex?T_n"> we first need <img src="https://latex.codecogs.com/png.latex?%5Crho">, <img src="https://latex.codecogs.com/png.latex?%5Cmu%5E*"> and <img src="https://latex.codecogs.com/png.latex?%5Cbeta">:</p>
+<p>Let’s calculate the current wait time. To find <img src="https://latex.codecogs.com/png.latex?T_n"> we first need <img src="https://latex.codecogs.com/png.latex?%5Crho">, <img src="https://latex.codecogs.com/png.latex?%5Cmu%5E*"> and <img src="https://latex.codecogs.com/png.latex?%5Cbeta">:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Crho%20=%20%5Cfrac%7B%5Crho%20S_0%7D%7BS_0%7D%20=%20%5Cfrac%7B1%7B,%7D359%7D%7B394%7B,%7D591%7D%20%5Capprox%200.003444,"></p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cmu%5E*%20=%20%5Cfrac%7B%5Ctau%20b%7D%7B%5Crho%7D%20+%20b%20=%20%5Cfrac%7B0.022%20%5Ctimes%207%7B,%7D124%7D%7B0.003444%7D%20+%207%7B,%7D124%20%5Capprox%2045%7B,%7D507%20+%207%7B,%7D124%20=%2052%7B,%7D631,"></p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cbeta%20=%20%5Ctau%20S_0%20-%20%5Cfrac%7B%5Ctau%20b%7D%7B%5Crho%7D%20%5Capprox%208%7B,%7D681%20-%2045%7B,%7D507%20=%20-36%7B,%7D826."></p>
-<p>Solving Equation&nbsp;4 numerically, with <img src="https://latex.codecogs.com/png.latex?n%20=%20L_q%20=%20341%7B,%7D421"> and <img src="https://latex.codecogs.com/png.latex?%5Cdelta%20=%200.41"> gives: <img src="https://latex.codecogs.com/png.latex?T_n%20%5Capprox%205.52%20%5Ctext%7B%20years%7D,"></p>
+<p>Solving Equation&nbsp;5 numerically, with <img src="https://latex.codecogs.com/png.latex?n%20=%20L_q%20=%20341%7B,%7D421"> and <img src="https://latex.codecogs.com/png.latex?%5Cdelta%20=%200.41">, gives: <img src="https://latex.codecogs.com/png.latex?T_n%20%5Capprox%205.52%20%5Ctext%7B%20years%7D,"></p>
 <p>hence we get:</p>
 <p><img src="https://latex.codecogs.com/png.latex?W%20=%20T_n%20+%20%5Cfrac%7B1%7D%7B%5Ctau%20S(T_n)%20+%20b%7D%20%5Capprox%205.52%20+%20%5Cfrac%7B1%7D%7B0.022%20%5Ctimes%20426%7B,%7D000%20+%207%7B,%7D124%7D%20%5Capprox%205.52%20%5Ctext%7B%20years%7D."></p>
 <p>We have a baseline wait time — a new household joining the queue for social housing will wait five and a half years to receive social housing. A <a href="https://centreforlondon.org/publication/londons-social-housing-waiting-times/">2024 report</a> reported the upper end of social housing waiting times at around six years and three months, based on recorded waiting times for four-bedroom properties. So, even with all the model’s simplifying assumptions, the equation produces an estimate that is broadly in the right ballpark.</p>
@@ -272,7 +286,7 @@ Table&nbsp;1: Social housing figures for London.
 <h2 class="anchored" data-anchor-id="pulling-policy-levers">Pulling policy levers</h2>
 <p>So now for the fun bit (or at least what I think is the fun bit). These are the policy changes we’re going to make:</p>
 <p><span style="color: #E88C60"><strong>More private housing</strong></span> Let us assume it becomes 25% easier for those on the waiting list to find alternative private accommodation, hence <img src="https://latex.codecogs.com/png.latex?%5Cdelta%20%5Cmapsto%201.25%20%5Ctimes%200.41%20=%200.51">.</p>
-<p><span style="color: #E88C60"><strong>End right to buy</strong></span> <img src="https://latex.codecogs.com/png.latex?%5Crho%20%5Cmapsto%200">.</p>
+<p><span style="color: #E88C60"><strong>End Right to Buy</strong></span> <img src="https://latex.codecogs.com/png.latex?%5Crho%20%5Cmapsto%200">.</p>
 <p><span style="color: #E88C60"><strong>Increase social housing construction</strong></span> Let us assume we triple the social housing build-out rate, then <img src="https://latex.codecogs.com/png.latex?b%20%5Cmapsto%2021%7B,%7D372">.</p>
 <p><span style="color: #E88C60"><strong>Rent controls</strong></span> Let’s assume the introduction of rent controls makes it 50% easier to find cheap private rental accommodation, <img src="https://latex.codecogs.com/png.latex?%5Cdelta%20%5Cmapsto%201.5%20%5Ctimes%200.41%20=0.62">. Over time we also assume that 25% fewer households join the list in the first place, due to a reduction in rent hikes — so <img src="https://latex.codecogs.com/png.latex?%5Clambda%20%5Cmapsto%20117%7B,%7D750">.</p>
 <p><span style="color: #E88C60"><strong>Revolution</strong></span> Finally, following the revolution, we un-house everyone, so <img src="https://latex.codecogs.com/png.latex?%5Clambda%20%5Cmapsto%203.5"> million, and the social housing stock becomes the total of all houses available in London <img src="https://latex.codecogs.com/png.latex?S_0%20%5Cmapsto%203.79"> million. This is really flipping our model assumptions on end, as suddenly we have more housing stock than we have households.</p>
@@ -316,7 +330,7 @@ Table&nbsp;2: The time that each household waits in the queue to receive housing
 <td style="text-align: center;">−20%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">End right to buy</td>
+<td style="text-align: left;">End Right to Buy</td>
 <td style="text-align: center;">5.50</td>
 <td style="text-align: center;">−0.3%</td>
 <td style="text-align: center;">5.50</td>
@@ -351,11 +365,12 @@ Table&nbsp;2: The time that each household waits in the queue to receive housing
 <section id="what-this-tells-us" class="level3">
 <h3 class="anchored" data-anchor-id="what-this-tells-us">What this tells us</h3>
 <p>Let’s start by dealing with the most effective strategy: a revolutionary redistribution of housing leads to the lowest average wait time for people to be housed. It does, however, require mass political upheaval, and I think it is unlikely to be on any party manifesto anytime soon.</p>
-<p>Looking at the policies we’re more likely to find on a mainstream manifesto - I think there are a few interesting, and subtler, findings here.</p>
+<p>Looking at the policies we’re more likely to find on a mainstream manifesto, I think there are a few interesting, and subtler, findings here.</p>
 <p>The first thing that I found striking is that ending Right to Buy has relatively little effect on the model, contrary to my initial intuition that it would have a more substantial impact. Mathematically, however, this is unsurprising, given that the number of properties currently being purchased through the scheme is relatively small, meaning that abolishing it has only a limited effect on the overall figures.</p>
-<p>For me, the other notable finding is that, in the long term, rent controls have a greater impact on reducing waiting times than increasing social housing construction. This is because the model assumes that rent controls would not only make private accommodation more accessible to those already on the waiting list, but would also reduce the number of people needing social housing in the first place. This is based on the assumption that many people enter the queue because they struggle to access or maintain accommodation in the private rental market. Essentially, rent controls would mean that we are trying to clear a smaller queue, which has a greater effect on waiting times than merely having more housing to allocate to the queue.</p>
-<p>Of course, the simplifications made to keep the model manageable also introduce caveats. To keep the calculations concise, I have assumed that each policy affects at most a couple of model variables. However, many of these interventions would have impacts that ripple further through the system, influencing a much wider range of factors. I have also only pulled one policy lever at a time, however in reality, a government committed to fixing the housing crisis would probably want to be pulling as many of these levers as possible.</p>
-<p>Perhaps the most significant simplification in the model is the assumption that all housing is interchangeable. In reality, this is clearly not the case: for example, a four-person household is unlikely to consider a one-bedroom flat suitable. A more realistic model would therefore split the queue according to different housing types and sizes. In true academic fashion, this is something to explore in future work!</p>
+<p>For me, the other notable finding is that, in the long term, rent controls have a greater impact on reducing waiting times than increasing social housing construction. This finding is largely due to how I have chosen to set the parameters as a result of these policies. Because I’ve assumed that rent controls reduce the number of people needing social housing in the first place, it leads to a shorter queue. Now, for the reasons previously flagged, you might not agree with the assumptions I’ve made about the impact of rent controls. However, it does demonstrate that reducing the number of people entering the queue can have a greater long-term effect on waiting times than simply increasing the number of homes available.</p>
+<p>I’ve tried to keep the model as simple as possible, although, of course, simplification inevitably comes at the expense of accuracy. For example, I’ve assumed that each policy affects at most a couple of model variables. In reality, the effects of these interventions would likely ripple much further through the system, influencing a wider range of factors. I’ve also considered each policy in isolation, pulling one lever at a time, whereas a government serious about tackling the housing crisis would presumably want to pull several simultaneously.</p>
+<p>Perhaps the most significant simplification, however, is the assumption that all housing is interchangeable. As noted earlier, a four-bedroom house and a one-bedroom flat serve very different needs. A more realistic model would therefore divide the queue according to housing type and size, accounting for the different patterns of supply and demand. Another important simplification is the assumption that housing is allocated on a strictly first-come, first-served basis. An agent-based model could better capture the complexities of allocation. In true academic fashion, something for future work!</p>
+<!-- I would also readily acknowledge that the changes I chose to make to the variables are inevitably influenced by my own political leanings. Someone with a different conceptualisation of the system might choose to adjust the parameters in quite different ways. This highlights how proposed solutions to the housing crisis are shaped, to some extent, by our own assumptions and political priors. -->
 </section>
 </section>
 <section id="thoughts-and-feelings" class="level2">
@@ -363,13 +378,18 @@ Table&nbsp;2: The time that each household waits in the queue to receive housing
 <div style="background-color: #F7DF9A; border-left: 4px solid #E88C60; padding: 1em; border-radius: 8px; margin: 1em 0;">
 <p><em>There is currently broad agreement that we are living through a housing crisis… But accounts of the crisis tend to disagree on its causes as well as its solutions.</em><sup>1</sup></p>
 </div>
-<p>To paraphrase George Box, yes, the model is wrong (it rests on an enormous number of simplifying assumptions), but I think it can still be useful. Using a very limited set of equations and data, we can start to think about the effects of different policies.</p>
-<p>Whilst it might be a bit reductive to make hard policy recommendations from this, for me, the framework of the mathematical model does give me some insight on the system that I’m trying to understand. It is a conceptualisation that helps me to think about what variables we can adjust to start trying to improve the modelling outcomes. What I’ve seen is that it’s important to reduce the steady state length of the queue for housing, but that might be easier to target through reducing the number joining the queue, rather than increasing the number of homes available.</p>
-<p>The other thing I’ve found interesting is that it has made me think about the motivation for different policies. This model assumed that the only target is to reduce the time spent waiting for housing. But in reality maybe we want to implement these policies for different reasons, and some of them may be more ideological, whilst others speak to the practicality of reducing waiting times.</p>
+<!-- I would argue that, whilst it might be a bit reductive to make hard policy recommendations from this, the model framework provides some insight into the system. -->
+<p>To paraphrase George Box, yes, the model is wrong (it rests on an enormous number of simplifying assumptions), but I think it can still be useful. It offers a way of conceptualising the system that helps me think about what variables we can adjust to start trying to improve housing outcomes.</p>
+<p>Trying to model this system has also challenged me to think about the motivation for different policies. This model assumed that the only target to minimise is queue wait time. In reality, we might have all sorts of motivations for policies, including purely ideological ones.</p>
 <!-- Here I considered some commonly floated policies, which I think are often discussed in the context of the housing crisis. But in reality I think there are far more ways we could address this. For example, some London councils are currently experimenting with incentives to encourage council house residents to downsize, with the aim of better distributing the stock. Another option worth considering is the state repurchase of housing --- which would be a way of expanding state-owned council stock without the costs and carbon of new construction. Similarly, we might consider policies around unoccupied properties, as a lot of housing in London is owned as investment properties or as second homes.  -->
-<p>I started thinking about this because of Gotby’s book, which makes the case that housing is about much more than simply providing a roof over our heads. It is where we spend much of our lives, shaping our habits, how we interact with one another, and how we exist in society. This means we should also be asking what kind of lives we want to lead, and what forms of housing might help us realise that vision. For me, part of the enduring ideological appeal of social housing construction, as a solution to the housing crisis, is that it offers a more forward-looking vision of what housing could be. It is an opportunity not just to provide homes, but to think about how we build better: how housing can respond to the climate crisis, support different ways of living, or even facilitate wider social change.</p>
-<p>For me, the key takeaway from this toy model is that we cannot simply build our way out of the housing crisis. Increasing supply matters, but it cannot be considered in isolation from the broader structural challenges that shape people’s access to, and experience of, housing. We need to think not only about how many homes we build, but also about the wider systems in which housing sits and the kind of society we want it to enable.</p>
+<p>I started thinking about this because of Gotby’s book, which makes the case that housing is about much more than simply providing a roof over our heads. It is where we spend much of our lives, shaping our habits, how we interact with one another, and how we exist in society. This means we should also be asking what kind of lives we want to lead, and what forms of housing might help us realise that vision. For me, part of the enduring ideological appeal of social housing construction, as a solution to the housing crisis, is that it offers a more forward-looking vision of what housing could be. It is an opportunity not just to provide homes, but to think about how we provide <em>better</em> homes: homes which respond to the climate crisis, support different ways of living, or even facilitate wider social change.</p>
+<p>My key takeaway from this toy model is that we cannot simply build our way out of the housing crisis. Increasing supply matters, but it cannot be considered in isolation from the broader structural challenges that shape people’s access to, and experience of, housing. We need to think not only about how many homes we build, but also about the wider systems in which housing sits and the kind of society we want it to enable.</p>
 <!-- which is built. For example, I think we should be building really high quality housing, that is aesthetic and nice to live in, and improves people's quality of life. Arguably the only policy which can do that is the construction of new council housing. It's forward-looking, and gives us hope about a better future. The housing crisis is part of a broader polycrisis, including the impacts of climate change --- in coming years, having housing which is robust to this changing climate is going to be very important.  -->
+</section>
+<section id="acknowledgements" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>Thanks to my colleagues in CASA for their feedback, which has given me lots of ideas for further research. Particular thanks to Matt Whearty for the detailed thoughts on economic models and Labour’s 1970s housing policies.</p>
+<!-- I got Claude Code to help me write some of the equations, so if they're f*cked I blame Anthropic.  -->
 
 
 </section>
@@ -378,17 +398,18 @@ Table&nbsp;2: The time that each household waits in the queue to receive housing
 <div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>Gotby, A. (2025). <em>Feeling at Home: Transforming the Politics of Housing</em>.↩︎</p></li>
-<li id="fn2"><p>This approach is inspired by Adam, who has been modelling <a href="https://adamdennett.github.io/school_attainment_tool/index.html">policy levers in relation to school attainement</a>.↩︎</p></li>
-<li id="fn3"><p>Saaty, T. L. (1961). <em>Elements of Queuing Theory with Applications.</em>↩︎</p></li>
-<li id="fn4"><p>Kaplan, E. H. (1988). <em>A public housing queue with reneging.</em> Decision Sciences, 19(2), 383-391.↩︎</p></li>
+<li id="fn1"><p>Gotby, A. (2025). <em>Feeling at Home: Transforming the Politics of Housing</em>. Verso Books.↩︎</p></li>
+<li id="fn2"><p>This approach is inspired by my colleague Adam Dennett, who has been modelling <a href="https://adamdennett.github.io/school_attainment_tool/index.html">policy levers in relation to school attainment</a>.↩︎</p></li>
+<li id="fn3"><p>In the UK, some households in council waiting queues will be placed in temporary accommodation — something I previously wrote about, and which you can read more on <a href="../../../../posts/active/2025/small_council_housing/small_council_housing.html">here</a>.↩︎</p></li>
+<li id="fn4"><p>Saaty, T. L. (1961). <em>Elements of Queuing Theory with Applications.</em> New York: McGraw-Hill.↩︎</p></li>
+<li id="fn5"><p>Kaplan, E. H. (1988). <em>A public housing queue with reneging.</em> Decision Sciences, 19(2), 383-391.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
   <category>housing</category>
   <category>data analysis</category>
   <category>maths</category>
   <guid>https://bea-taylor.github.io/posts/active/2026/housing_allocation/house_allocation.html</guid>
-  <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+  <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
   <media:content url="https://bea-taylor.github.io/posts/active/2026/housing_allocation/dawson_heights.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -459,6 +480,67 @@ Spoiler: not everyone objecting to a new development is simply trying to protect
   <guid>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO1_the_problem.html</guid>
   <pubDate>Mon, 18 May 2026 23:00:00 GMT</pubDate>
   <media:content url="https://bea-taylor.github.io/posts/active/2026/computing_objections/images/london_cranes_bw.png" medium="image" type="image/png" height="81" width="144"/>
+</item>
+<item>
+  <title></title>
+  <dc:creator>Bea Taylor</dc:creator>
+  <link>https://bea-taylor.github.io/posts/active/2026/regional_dementia/regional_dementia.html</link>
+  <description><![CDATA[ undefined ]]></description>
+  <category>healthcare</category>
+  <category>data analysis</category>
+  <category>Bayesian methods</category>
+  <category>dementia</category>
+  <guid>https://bea-taylor.github.io/posts/active/2026/regional_dementia/regional_dementia.html</guid>
+  <pubDate>Mon, 18 May 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://bea-taylor.github.io/posts/active/2026/regional_dementia/images/london_cranes_bw.png" medium="image" type="image/png"/>
+</item>
+<item>
+  <title></title>
+  <dc:creator>Bea Taylor</dc:creator>
+  <link>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO2_the_data.html</link>
+  <description><![CDATA[ undefined ]]></description>
+  <category>housing</category>
+  <category>data analysis</category>
+  <category>nlp</category>
+  <guid>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO2_the_data.html</guid>
+  <pubDate>Thu, 09 Oct 2025 23:00:00 GMT</pubDate>
+  <media:content url="https://bea-taylor.github.io/posts/active/2026/computing_objections/images/london_cranes.jpeg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title></title>
+  <dc:creator>Bea Taylor</dc:creator>
+  <link>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO4_the_topics.html</link>
+  <description><![CDATA[ undefined ]]></description>
+  <category>housing</category>
+  <category>data analysis</category>
+  <category>nlp</category>
+  <guid>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO4_the_topics.html</guid>
+  <pubDate>Thu, 09 Oct 2025 23:00:00 GMT</pubDate>
+  <media:content url="https://bea-taylor.github.io/posts/active/2026/computing_objections/images/london_cranes.jpeg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title></title>
+  <dc:creator>Bea Taylor</dc:creator>
+  <link>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO5_the_geographies.html</link>
+  <description><![CDATA[ undefined ]]></description>
+  <category>housing</category>
+  <category>data analysis</category>
+  <category>nlp</category>
+  <guid>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO5_the_geographies.html</guid>
+  <pubDate>Thu, 09 Oct 2025 23:00:00 GMT</pubDate>
+  <media:content url="https://bea-taylor.github.io/posts/active/2026/computing_objections/images/london_cranes.jpeg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title></title>
+  <dc:creator>Bea Taylor</dc:creator>
+  <link>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO3_the_method.html</link>
+  <description><![CDATA[ undefined ]]></description>
+  <category>housing</category>
+  <category>data analysis</category>
+  <category>nlp</category>
+  <guid>https://bea-taylor.github.io/posts/active/2026/computing_objections/CO3_the_method.html</guid>
+  <pubDate>Thu, 09 Oct 2025 23:00:00 GMT</pubDate>
+  <media:content url="https://bea-taylor.github.io/posts/active/2026/computing_objections/images/london_cranes.jpeg" medium="image" type="image/jpeg"/>
 </item>
 <item>
   <title>London’s permanent accommodation crisis</title>

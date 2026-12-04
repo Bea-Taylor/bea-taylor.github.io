@@ -5,7 +5,7 @@ title-block-banner: "#9CD39E"
 title-block-banner-color: "#0B1B41"
 image: dawson_heights.jpg
 author: Bea Taylor
-date: 12/1/2026
+date: 12/4/2026
 date-format: medium
 categories: ['housing', 'data analysis', 'maths']
 description: 'Using queueing theory to model the best policy for optimal allocation of housing.'
@@ -25,17 +25,23 @@ If I asked you, 'how should we address the housing crisis?', what would be your 
 
 Depending on your personal politics you might have very different thoughts on this. Perhaps you think we don't have enough housing stock, or perhaps you think we're not using the housing stock we have optimally enough. 
 
-If you'd asked me this a few months ago I'd have answered with resolution --- the best thing we can do is construct more social housing, relieving pressure in the private market, and providing high-quality new housing for those most in need. 
+If you'd asked me this a few months ago, I'd have answered with confidence --- the best thing we can do is construct more social housing, relieving pressure in the private market, and providing high-quality new housing for those most in need. 
 
-But lately I've been questioning whether this is the best conceptualisation. I've been reading 'Feeling at Home' by Alva Gotby[^1], about the social function of housing. In it, the author puts forward that building our way out of the housing crisis ignores other issues, including the emissions embedded in construction. Whilst it wasn't my first time encountering this angle, something about Gotby's argument I found compelling in a way that made me stop and think. What it got me thinking about is whether there was a way of constructing a back-of-the-napkin model which could shed some light on the best approach. 
+But lately I've been questioning whether this is the best conceptualisation. I've been reading 'Feeling at Home' by Alva Gotby[^1], about the social function of housing. Gotby writes that the idea of "building our way out" of the housing crisis ignores other issues, including the emissions embedded in construction. Whilst it wasn't my first time encountering this angle, I found Gotby's argument compelling in a way that made me stop and think. What it got me thinking about is whether there is a way of constructing a back-of-the-napkin model which could shed some light on the best approach. 
 
-[^1]: Gotby, A. (2025). *Feeling at Home: Transforming the Politics of Housing*. 
+[^1]: Gotby, A. (2025). *Feeling at Home: Transforming the Politics of Housing*. Verso Books.
 
-So this is where the maths comes in. I'm going to model the housing crisis as a resource allocation problem. Essentially, assuming we would like everyone who wants to be housed, housed, what policy lever[^5] can I pull to minimise the time they have to wait for housing? This is closely related to temporary housing, which I [previously wrote about](/posts/active/2025/small_council_housing/small_council_housing.qmd), which is the limbo households are left in whilst waiting for council or association housing. 
+This is where the maths comes in. I'm going to model the housing crisis as a resource allocation problem. In brief, assuming we would like everyone who is awaiting social housing to be housed, what policy lever[^5] can we pull to minimise the time they have to wait for housing?[^6] I've chosen a subset of policies to consider, which are: 1) build more private housing, 2) end 'Right to Buy', 3) build more social housing, 4) introduce rent controls, and er, 5) a full anarchist revolution. 
 
-[^5]: This approach is inspired by Adam, who has been modelling [policy levers in relation to school attainement](https://adamdennett.github.io/school_attainment_tool/index.html). 
+[^5]: This approach is inspired by my colleague Adam Dennett, who has been modelling [policy levers in relation to school attainment](https://adamdennett.github.io/school_attainment_tool/index.html). 
 
-I'm going to introduce you to some simple queueing theory, and we're going to use it to explore the effect of different strategies. Spoiler alert: the results surprised me. 
+[^6]: In the UK, some households in council waiting queues will be placed in temporary accommodation --- something I previously wrote about, and which you can read more on [here](/posts/active/2025/small_council_housing/small_council_housing.qmd). 
+
+The results I found surprised me. Well, the first one didn't --- within the model's construction, the best course of action was a revolutionary redistribution of housing. Power to the people! But looking at the policies more likely to feature in a party manifesto, the findings were still interesting. First, ending the policy of Right to Buy had a negligible effect on waiting times. Secondly, whilst building new council housing was effective in the short term, rent controls had a greater payoff in the longer term, resulting in a 41% reduction in time spent queueing.
+
+Of course, the model itself is relatively simple, and drawing concrete policy recommendations from it is potentially reductive. For me, however, its value lies less in providing definitive answers and more in offering a different way to think about the system. Building it forced me to consider the different components of the housing crisis, how they interact, and which variables different policies actually target. It also challenged some of my own assumptions about the crisis, and consequently, which parts of the system I consider most important to address.
+
+From here, things get a little more maths-y before we get to the full results and interpretation. So, read on if you're ready for a little introduction to queueing theory!
 
 ## What is queueing theory? 
 
@@ -46,11 +52,11 @@ Queuing theory is an area of maths interested in ... queues.
 </div>
 
  
-[^2]: Saaty, T. L. (1961). *Elements of Queuing Theory with Applications.*
+[^2]: Saaty, T. L. (1961). *Elements of Queuing Theory with Applications.* New York: McGraw-Hill. 
 
 A queue could refer to people waiting to board a plane, or the allocation of beds to patients on a hospital ward. Mathematical models of queues allow us to address problems around resource allocation. For example, how long do we expect the queue to be, what is the frequency at which items exit the queue, or how many servers are needed? 
 
-In this model, the items in the queue are households awaiting social housing, and the service is the house itself. From the literature there are different approaches to how we might construct a queue, with the most common approach being to assume it is a stochastic system, and to model it as a Poisson process. Instead, here I am going to follow the lead of this paper[^3], and model it as a steady-state flow equation. 
+In this model, the items in the queue are households awaiting social housing, and the service is the house itself. From the literature there are different approaches to how we might construct a queue, with the most common approach being to assume it is a stochastic system, and to model it as a Poisson process. Instead, here I am going to follow the lead of Kaplan (1988)[^3], and model it as a steady-state flow equation. 
 
 [^3]: Kaplan, E. H. (1988). *A public housing queue with reneging.* Decision Sciences, 19(2), 383-391.
 
@@ -65,7 +71,9 @@ This is a toy model, so we're going to make some simplifying assumptions as foll
 4. there is only one service being offered, which is housing
 5. everyone in the queue accepts the first house they are offered
 
-Note the combination of 4. and 5. --- we are assuming that the only requirement for those in the queue is a house, and that hence any offer of a house meets said requirement. In reality the situation is more complicated, as households need to be matched with a suitable house, reflecting needs regarding the number of bedrooms, location, accessibility, etc. This is something which could be added to the model, but we're starting simple, hence the assumption that all housing is comparable. 
+Point 2 is quite a crucial simplification. In reality, social housing is not assigned on a first-come, first-served basis, but rather follows quite a complex [triaging of priorities](https://england.shelter.org.uk/housing_advice/council_housing_association/how_to_apply_for_council_housing/priority_housing_register). 
+
+Also, note the combination of 4. and 5. --- we are assuming that the only requirement for those in the queue is a house, and that hence any offer of a house meets said requirement. In reality the situation is more complicated, as households need to be matched with a suitable house, reflecting needs regarding the number of bedrooms, location, accessibility, etc. This is something which could be added to the model, but we're starting simple, hence the assumption that all housing is comparable. 
 
 The model has the following parameters: 
 
@@ -118,16 +126,16 @@ $$W = T_n + \frac{1}{\mu} = \frac{1}{\delta}ln(\frac{\lambda}{\mu}) + \frac{1}{\
 
 Now we have an equation for $W$ we can use the available data to approximate values for our model variables, and hence look at how to best effect $W$.   -->
 
-So far I have followed the equations as outlined by Kaplan<a href="#fn4" class="footnote-ref" role="doc-noteref"><sup>4</sup></a>. But now we're going to add in a couple of extra variables as I want the model to capture fluctuations in the social housing stock available. Crucially I want to capture two mechanisms that affect social housing stock in the UK: 1) the construction of completely new social housing, and 2) the loss of housing through 'right to buy'. We are going to do this through changing $\mu$ from being a constant to a function of $t$. We introduce the following new variables: 
+So far I have followed the equations as outlined by Kaplan<a href="#fn4" class="footnote-ref" role="doc-noteref"><sup>4</sup></a>. But now we're going to add in a couple of extra variables as I want the model to capture fluctuations in the social housing stock available. Crucially I want to capture two mechanisms that affect social housing stock in the UK: 1) the construction of completely new social housing, and 2) the loss of housing through Right to Buy. We are going to do this through changing $\mu$ from being a constant to a function of $t$. We introduce the following new variables: 
 
 - $\tau$ - the rate at which household units become vacant and are re-let 
 - $S(t)$ - the number of social housing units at time $t$
 - $b$ - the number of new social housing units added per year 
-- $\rho$ - the rate at which units are sold, i.e. stock lost to the private market through right to buy  
+- $\rho$ - the rate at which units are sold, i.e. stock lost to the private market through Right to Buy  
 
 We model the number of social houses that become available as the existing homes which are re-let, plus the newly built homes, which we assume are all allocated to households in the queue: 
 
-$$\mu(t) = \tau S(t) + b$$
+$$\mu(t) = \tau S(t) + b$$ {#eq-mu}
 
 with:
 
@@ -161,7 +169,7 @@ where $\mu^* = \tau b/\rho + b$ is the long-run rate once the stock has reached 
 
 $$\frac{dn}{dt} + \delta n = -\mu^* - \beta e^{-\rho t}.$$
 
-Multiplying through by the integrating factor $e^{\delta t}$, the left-hand side becomes the derivative of a product:
+<!-- Multiplying through by the integrating factor $e^{\delta t}$, the left-hand side becomes the derivative of a product:
 
 $$\frac{d}{dt}\left(n e^{\delta t}\right) = -\mu^* e^{\delta t} - \beta e^{(\delta - \rho)t}.$$
 
@@ -173,7 +181,9 @@ Evaluating at $t = 0$, where $n(0) = n$, gives
 
 $$C = n + \frac{\mu^*}{\delta} + \frac{\beta}{\delta - \rho},$$
 
-and substituting back and dividing by $e^{\delta t}$:
+and substituting back and dividing by $e^{\delta t}$: -->
+
+We can integrate this, and evaluate it at $t = 0$, where $n(0) = n$, to get: 
 
 $$n(t) = n e^{-\delta t} - \frac{\mu^*}{\delta}\left(1 - e^{-\delta t}\right) - \frac{\beta}{\delta - \rho}\left(e^{-\rho t} - e^{-\delta t}\right).$$ {#eq-n-t}
 
@@ -185,13 +195,15 @@ Since @eq-tn contains two different exponentials in $T_n$, it cannot in general 
 
 $$f'(T) = e^{\delta T}\left(\mu^* + \beta e^{-\rho T}\right) = e^{\delta T}\mu(T) > 0,$$
 
-so $f$ is strictly increasing while the stock is positive, and @eq-tn has a unique solution, which we find numerically. Two special cases have closed forms:
+so $f$ is strictly increasing while the stock is positive, and @eq-tn has a unique solution, which we find numerically. 
+
+<!-- Two special cases have closed forms:
 
 - If the stock starts at equilibrium ($\beta = 0$, i.e. $S_0 = b/\rho$), the rate is constant at $\mu^*$ and
 $$T_n = \frac{1}{\delta}\ln\left(1 + \frac{n\delta}{\mu^*}\right).$$
 - If there is no new building ($b = 0$, so $\mu^* = 0$ and $\beta = \tau S_0$),
 $$T_n = \frac{1}{\delta - \rho}\ln\left(1 + \frac{n(\delta - \rho)}{\tau S_0}\right).$$
-When $\rho > \delta$ this only exists for $n < \tau S_0/(\rho - \delta)$: households further back than this are never housed, because the stock is depleted before they reach the front.
+When $\rho > \delta$ this only exists for $n < \tau S_0/(\rho - \delta)$: households further back than this are never housed, because the stock is depleted before they reach the front. -->
 
 Finally, once the household reaches the front of the queue at time $T_n$, they wait for the next unit to become available, which occurs at rate $\mu(T_n)$. The expected waiting time is therefore
 
@@ -203,7 +215,7 @@ Now that we have an equation for $W$, we can use the available data to approxima
 
 ## What policies could address this? 
 
-Hopefully I haven't lost you with all that maths. If I have, well then the good news is we are going to take a break from the equations for a moment to consider potential policies. For each policy I'm going to outline which variable it would affect. 
+If you’re feeling maths fatigue after all those equations, then the good news is that we are going to take a break from them for a moment to consider potential policies.  For each policy, I will outline which variable it would affect.
 
 <!-- ### Stricter down-sizing requirements
 
@@ -217,11 +229,11 @@ When Starmer took office he pledged to construct [1.5 million new homes](https:/
 
 *In the model this equates to households being more likely to leave the queue because they have found suitable private housing --- which is an increase in $\delta$.*
 
-### End right to buy 
+### End Right to Buy 
 
-Thatcher famously introduced the 'right to buy' for all council house residents in 1980, and it has slowly decimated the stock of state-owned housing ever since. The policy was ended in Scotland in 2016 and Wales in 2019; however, it still stands in England. While there has long been discussion of revoking the policy by Labour, this has never been followed through, presumably due to fears that such a decision would be too unpopular with their historic voter base. This policy is strongly supported by multiple policy think tanks including [Common Wealth](https://www.common-wealth.org/publications/restoring-council-housing-after-right-to-buy). 
+Thatcher famously introduced the Right to Buy for all council house residents in 1980, and it has slowly decimated the stock of state-owned housing ever since. The policy was ended in Scotland in 2016 and Wales in 2019; however, it still stands in England. While there has long been discussion of revoking the policy by Labour, this has never been followed through, presumably due to fears that revoking it would fail to signal the "correct" values. Ending Right to Buy is strongly supported by multiple policy think tanks including [Common Wealth](https://www.common-wealth.org/publications/restoring-council-housing-after-right-to-buy). 
 
-*Ending right to buy would be equivalent to setting $\rho=0$ in the model.*
+*Ending Right to Buy would be equivalent to setting $\rho=0$ in the model.*
 
 ### Build more social housing
 
@@ -234,6 +246,8 @@ In London, the borough councils are constructing new council housing, but not at
 ### Introduce rent controls 
 
 This is a policy promoted by multiple progressive organisations including the [London Renters Union](https://londonrentersunion.org/demands/). The idea is that alongside regulation to improve the quality of rental housing, stricter, government-enforced rent controls would create less pressure in the private rental market, and give households more power to choose suitable accommodation. 
+
+For the sake of this experiment, I am assuming this has a linear effect on access to private market housing. Hence, households find locating affordable private rentals easier, and also that said private rentals are easier to stay in. However, it has been pointed out to me that rent controls don't necessarily have this desired effect. Rather, in the short term they lead to landlords selling properties, and in the long term protect the rights of incumbent tenants. In my opinion, these are still good outcomes in the context of the housing crisis, although far harder to capture in this model. So I'm going to cheekily ignore this, at least for this blog post.
 
 *In the model this equates to an increase in $\delta$, and also in the long term a decrease in the number applying for housing, $\lambda$.*
 
@@ -258,7 +272,7 @@ I've done my best to source figures for London for the year 24/25. Where this is
 | Share of stock re-let (per year)        | $\tau$    |    2.2% | [gov.uk][src-lettings]       |                                                                          |
 | New social homes added (per year)       | $b$       |   7,124 | [GLA][src-gla]               |                                                                          |
 | Homes sold via Right to Buy (per year)  | $\rho S$  |   1,359 | [gov.uk][src-lahs]           |                                                                          |
-| Households joining the list (per year)  | $\lambda$ | 157,000 | [Camden Council][src-camden] | Inferred from Camden, which receives ~3,500 applications a year against a list of ~7,600 households. Applied to London: $\frac{3,500}{7,600} \times 341{,}421 \approx 157{,}000$. |
+| Households joining the list (per year)  | $\lambda$ | 157,000 | [Camden Council][src-camden] | I can't find this figure for London, but I do have it for Camden, and have inferred from there. Camden receives ~3,500 applications a year against a list of ~7,600 households. Applied to London: $\frac{3,500}{7,600} \times 341{,}421 \approx 157{,}000$. |
 | Reneging rate (per household, per year) | $\delta$  |    0.41 | –                            | No published figure --- calculated from $\lambda = L_q\delta + \tau S_0 + b$. |
 
 : Social housing figures for London. {#tbl-london-numbers tbl-colwidths="[30,8,10,17,35]"}
@@ -273,9 +287,9 @@ I've done my best to source figures for London for the year 24/25. Where this is
 A few points follow directly from this table which are worth remarking on. First, we have that:
 $$\mu(0) = \tau S_0 + b = 0.022 \times 394{,}591 + 7{,}124 \approx 15{,}805,$$
 
-so $\lambda > \mu$ --- there is more demand per year than there is housing available, which is what we assumed when we said our queue was saturated. In more positive news, $b > \rho S$ ---  we are currently building more social housing per year than we sell off per year, so the total stock is slowly increasing (at least in London). 
+so $\lambda > \mu$ --- there is more demand per year than there is housing available, which is what we assumed when we said our queue was saturated. In more positive news, $b > \rho S$ --- we are currently building more social housing per year than we sell off per year, so the total stock is slowly increasing (at least in London). 
 
-Now let's plug these numbers into our equations, to estimate the current wait time. To find $T_n$ we first need $\rho$, $\mu^*$ and $\beta$:
+Let's calculate the current wait time. To find $T_n$ we first need $\rho$, $\mu^*$ and $\beta$:
 
 $$\rho = \frac{\rho S_0}{S_0} = \frac{1{,}359}{394{,}591} \approx 0.003444,$$
 
@@ -283,14 +297,14 @@ $$\mu^* = \frac{\tau b}{\rho} + b = \frac{0.022 \times 7{,}124}{0.003444} + 7{,}
 
 $$\beta = \tau S_0 - \frac{\tau b}{\rho} \approx 8{,}681 - 45{,}507 = -36{,}826.$$
 
-Solving @eq-tn numerically, with $n = L_q = 341{,}421$ and $\delta = 0.41$ gives: 
+Solving @eq-tn numerically, with $n = L_q = 341{,}421$ and $\delta = 0.41$, gives: 
 $$T_n \approx 5.52 \text{ years},$$
 
 hence we get:
 
 $$W = T_n + \frac{1}{\tau S(T_n) + b} \approx 5.52 + \frac{1}{0.022 \times 426{,}000 + 7{,}124} \approx 5.52 \text{ years}.$$
 
-We have a baseline wait time ---  a new household joining the queue for social housing will wait five and a half years to receive social housing. A [2024 report](https://centreforlondon.org/publication/londons-social-housing-waiting-times/) reported the upper end of social housing waiting times at around six years and three months, based on recorded waiting times for four-bedroom properties. So, even with all the model's simplifying assumptions, the equation produces an estimate that is broadly in the right ballpark. 
+We have a baseline wait time --- a new household joining the queue for social housing will wait five and a half years to receive social housing. A [2024 report](https://centreforlondon.org/publication/londons-social-housing-waiting-times/) reported the upper end of social housing waiting times at around six years and three months, based on recorded waiting times for four-bedroom properties. So, even with all the model's simplifying assumptions, the equation produces an estimate that is broadly in the right ballpark. 
 
 ## Pulling policy levers
 
@@ -298,7 +312,7 @@ So now for the fun bit (or at least what I think is the fun bit). These are the 
 
 [**More private housing**]{style="color: #E88C60"} Let us assume it becomes 25% easier for those on the waiting list to find alternative private accommodation, hence $\delta \mapsto 1.25 \times 0.41 = 0.51$. 
 
-[**End right to buy**]{style="color: #E88C60"} $\rho \mapsto 0$.
+[**End Right to Buy**]{style="color: #E88C60"} $\rho \mapsto 0$.
 
 [**Increase social housing construction**]{style="color: #E88C60"} Let us assume we triple the social housing build-out rate, then $b \mapsto 21{,}372$. 
 
@@ -312,7 +326,7 @@ Let's try implementing these policies and seeing what happens to the value of $W
 |:-----------------------------------|:----------:|:-----------------:|:------------:|:-------------------:|
 | Current situation                  |    5.52    |         –         |     5.52     |          –          |
 | More private housing               |    4.81    |        −13%       |     4.44     |         −20%        |
-| End right to buy                   |    5.50    |       −0.3%       |     5.50     |        −0.3%        |
+| End Right to Buy                   |    5.50    |       −0.3%       |     5.50     |        −0.3%        |
 | Triple social housing construction |    4.15    |        −25%       |     3.96     |         −28%        |
 | Rent controls                      |    4.29    |        −22%       |     3.24     |         −41%        |
 | Anarchist revolution               |     0      |       −100%       |      0       |        −100%        |
@@ -323,15 +337,17 @@ Let's try implementing these policies and seeing what happens to the value of $W
 
 Let's start by dealing with the most effective strategy: a revolutionary redistribution of housing leads to the lowest average wait time for people to be housed. It does, however, require mass political upheaval, and I think it is unlikely to be on any party manifesto anytime soon. 
 
-Looking at the policies we're more likely to find on a mainstream manifesto - I think there are a few interesting, and subtler, findings here. 
+Looking at the policies we're more likely to find on a mainstream manifesto, I think there are a few interesting, and subtler, findings here. 
 
 The first thing that I found striking is that ending Right to Buy has relatively little effect on the model, contrary to my initial intuition that it would have a more substantial impact. Mathematically, however, this is unsurprising, given that the number of properties currently being purchased through the scheme is relatively small, meaning that abolishing it has only a limited effect on the overall figures.
 
-For me, the other notable finding is that, in the long term, rent controls have a greater impact on reducing waiting times than increasing social housing construction. This is because the model assumes that rent controls would not only make private accommodation more accessible to those already on the waiting list, but would also reduce the number of people needing social housing in the first place. This is based on the assumption that many people enter the queue because they struggle to access or maintain accommodation in the private rental market. Essentially, rent controls would mean that we are trying to clear a smaller queue, which has a greater effect on waiting times than merely having more housing to allocate to the queue.
+For me, the other notable finding is that, in the long term, rent controls have a greater impact on reducing waiting times than increasing social housing construction. This finding is largely due to how I have chosen to set the parameters as a result of these policies. Because I've assumed that rent controls reduce the number of people needing social housing in the first place, it leads to a shorter queue. Now, for the reasons previously flagged, you might not agree with the assumptions I've made about the impact of rent controls. However, it does demonstrate that reducing the number of people entering the queue can have a greater long-term effect on waiting times than simply increasing the number of homes available.
 
-Of course, the simplifications made to keep the model manageable also introduce caveats. To keep the calculations concise, I have assumed that each policy affects at most a couple of model variables. However, many of these interventions would have impacts that ripple further through the system, influencing a much wider range of factors. I have also only pulled one policy lever at a time,  however in reality, a government committed to fixing the housing crisis would probably want to be pulling as many of these levers as possible. 
+I've tried to keep the model as simple as possible, although, of course, simplification inevitably comes at the expense of accuracy. For example, I've assumed that each policy affects at most a couple of model variables. In reality, the effects of these interventions would likely ripple much further through the system, influencing a wider range of factors. I've also considered each policy in isolation, pulling one lever at a time, whereas a government serious about tackling the housing crisis would presumably want to pull several simultaneously.
 
-Perhaps the most significant simplification in the model is the assumption that all housing is interchangeable. In reality, this is clearly not the case: for example, a four-person household is unlikely to consider a one-bedroom flat suitable. A more realistic model would therefore split the queue according to different housing types and sizes. In true academic fashion, this is something to explore in future work!
+Perhaps the most significant simplification, however, is the assumption that all housing is interchangeable. As noted earlier, a four-bedroom house and a one-bedroom flat serve very different needs. A more realistic model would therefore divide the queue according to housing type and size, accounting for the different patterns of supply and demand. Another important simplification is the assumption that housing is allocated on a strictly first-come, first-served basis. An agent-based model could better capture the complexities of allocation. In true academic fashion, something for future work!
+
+<!-- I would also readily acknowledge that the changes I chose to make to the variables are inevitably influenced by my own political leanings. Someone with a different conceptualisation of the system might choose to adjust the parameters in quite different ways. This highlights how proposed solutions to the housing crisis are shaped, to some extent, by our own assumptions and political priors. -->
 
 
 ## Thoughts and feelings 
@@ -340,17 +356,22 @@ Perhaps the most significant simplification in the model is the assumption that 
   *There is currently broad agreement that we are living through a housing crisis... But accounts of the crisis tend to disagree on its causes as well as its solutions.*<a href="#fn1" class="footnote-ref" role="doc-noteref"><sup>1</sup></a>
 </div>
 
-To paraphrase George Box, yes, the model is wrong (it rests on an enormous number of simplifying assumptions), but I think it can still be useful. Using a very limited set of equations and data, we can start to think about the effects of different policies. 
+<!-- I would argue that, whilst it might be a bit reductive to make hard policy recommendations from this, the model framework provides some insight into the system. -->
 
-Whilst it might be a bit reductive to make hard policy recommendations from this, for me, the framework of the mathematical model does give me some insight on the system that I'm trying to understand. It is a conceptualisation that helps me to think about what variables we can adjust to start trying to improve the modelling outcomes. What I've seen is that it's important to reduce the steady state length of the queue for housing, but that might be easier to target through reducing the number joining the queue, rather than increasing the number of homes available.   
+To paraphrase George Box, yes, the model is wrong (it rests on an enormous number of simplifying assumptions), but I think it can still be useful. It offers a way of conceptualising the system that helps me think about what variables we can adjust to start trying to improve housing outcomes. 
 
-The other thing I've found interesting is that it has made me think about the motivation for different policies. This model assumed that the only target is to reduce the time spent waiting for housing. But in reality maybe we want to implement these policies for different reasons, and some of them may be more ideological, whilst others speak to the practicality of reducing waiting times. 
+Trying to model this system has also challenged me to think about the motivation for different policies. This model assumed that the only target to minimise is queue wait time. In reality, we might have all sorts of motivations for policies, including purely ideological ones. 
 
 <!-- Here I considered some commonly floated policies, which I think are often discussed in the context of the housing crisis. But in reality I think there are far more ways we could address this. For example, some London councils are currently experimenting with incentives to encourage council house residents to downsize, with the aim of better distributing the stock. Another option worth considering is the state repurchase of housing --- which would be a way of expanding state-owned council stock without the costs and carbon of new construction. Similarly, we might consider policies around unoccupied properties, as a lot of housing in London is owned as investment properties or as second homes.  -->
 
-I started thinking about this because of Gotby's book, which makes the case that housing is about much more than simply providing a roof over our heads. It is where we spend much of our lives, shaping our habits, how we interact with one another, and how we exist in society. This means we should also be asking what kind of lives we want to lead, and what forms of housing might help us realise that vision. For me, part of the enduring ideological appeal of social housing construction, as a solution to the housing crisis, is that it offers a more forward-looking vision of what housing could be. It is an opportunity not just to provide homes, but to think about how we build better: how housing can respond to the climate crisis, support different ways of living, or even facilitate wider social change.
+I started thinking about this because of Gotby's book, which makes the case that housing is about much more than simply providing a roof over our heads. It is where we spend much of our lives, shaping our habits, how we interact with one another, and how we exist in society. This means we should also be asking what kind of lives we want to lead, and what forms of housing might help us realise that vision. For me, part of the enduring ideological appeal of social housing construction, as a solution to the housing crisis, is that it offers a more forward-looking vision of what housing could be. It is an opportunity not just to provide homes, but to think about how we provide *better* homes: homes which respond to the climate crisis, support different ways of living, or even facilitate wider social change.
 
-For me, the key takeaway from this toy model is that we cannot simply build our way out of the housing crisis. Increasing supply matters, but it cannot be considered in isolation from the broader structural challenges that shape people's access to, and experience of, housing. We need to think not only about how many homes we build, but also about the wider systems in which housing sits and the kind of society we want it to enable.
+My key takeaway from this toy model is that we cannot simply build our way out of the housing crisis. Increasing supply matters, but it cannot be considered in isolation from the broader structural challenges that shape people's access to, and experience of, housing. We need to think not only about how many homes we build, but also about the wider systems in which housing sits and the kind of society we want it to enable.
 
 <!-- which is built. For example, I think we should be building really high quality housing, that is aesthetic and nice to live in, and improves people's quality of life. Arguably the only policy which can do that is the construction of new council housing. It's forward-looking, and gives us hope about a better future. The housing crisis is part of a broader polycrisis, including the impacts of climate change --- in coming years, having housing which is robust to this changing climate is going to be very important.  -->
 
+## Acknowledgements 
+
+Thanks to my colleagues in CASA for their feedback, which has given me lots of ideas for further research. Particular thanks to Matt Whearty for the detailed thoughts on economic models and Labour's 1970s housing policies. 
+
+<!-- I got Claude Code to help me write some of the equations, so if they're f*cked I blame Anthropic.  -->
